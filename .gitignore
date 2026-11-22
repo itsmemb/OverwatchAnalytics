@@ -1,0 +1,19 @@
+# Environment variables and secrets
+.env
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE settings
+.vscode/
+
+# Generated data
+data/data.json
+
+# Excalidraw
+testing.excalidraw
