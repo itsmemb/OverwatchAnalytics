@@ -21,6 +21,10 @@ def get_player_stats_summary(player_id, gamemode, platform):
     params = {"gamemode": gamemode, "platform": platform}
     return http_request_helper(url, params=params)
 
+def get_list_of_heroes():
+    url = f"{base_url}/heroes"
+    return http_request_helper(url)
+
 def http_request_helper(url, params=None):
     try:
         response = requests.get(url, params=params, timeout=10)
