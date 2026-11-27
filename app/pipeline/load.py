@@ -1,3 +1,5 @@
+from datetime import UTC, datetime
+
 from app.database.connection import close_db_connection, get_db_connection
 
 
@@ -7,7 +9,8 @@ def load_player_data(stats):
     try:
         battletag = stats["player"]["battletag"]
         platform = stats["player"]["platform"]
-        collected_at = stats["player"]["collected_at"]
+        collected_at = datetime.fromisoformat(stats["player"]["collected_at"])
+        collected_at = collected_at.astimezone(UTC).replace(tzinfo=None)
 
         games_played = stats["general"]["games_played"]
         games_won = stats["general"]["games_won"]
@@ -78,37 +81,6 @@ def load_player_data(stats):
                 VALUES(%s, %s, %s, %s, %s, %s, %s);
             """
             cursor.execute(hero_stats_insert_sql, params)
-
-
-        # # insert into hero stats
-        # for hero in stats["heroes"]:
-        #     get_hero_id_sql = """
-        #         SELECT hero_id
-        #         FROM heroes
-        #         WHERE hero_name = %s;
-        #     """
-        #     cursor.execute(get_hero_id_sql, (hero,))
-        #     hero_row = cursor.fetchone()
-        #     if hero_row != None:
-        #         hero_id = hero_row[0]
-                
-        #         params = (snapshot_id,
-        #                 hero_id,
-        #                 stats["heroes"][hero]["games_played"],
-        #                 stats["heroes"][hero]["games_won"],
-        #                 stats["heroes"][hero]["games_lost"],
-        #                 stats["heroes"][hero]["time_played"],
-        #                 stats["heroes"][hero]["kda"]
-        #         )
-                
-        #         hero_stats_insert_sql = """
-        #             INSERT INTO hero_stats (snapshot_id, hero_id, games_played, games_won, games_lost, time_played, kda)
-        #             VALUES(%s, %s, %s, %s, %s, %s, %s);
-        #         """
-        #         cursor.execute(hero_stats_insert_sql, params)
-
-        #     else:
-        #         raise Exception("Hero not found.")  # noqa: TRY002
             
         mydb.commit()
 
